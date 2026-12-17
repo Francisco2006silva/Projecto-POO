@@ -1,35 +1,36 @@
 using System;
+using System.Collections.Generic;
 
 namespace GestaoEspacosDesportivos
 {
     public class Administrador : Utilizador
     {
-        public Administrador(int id, string nome, string email, string password, string perfil) : base(id, nome, email, password, perfil)
+        public Administrador(int id, string nome, string email, string password)
+            : base(id, nome, email, password, "Administrador")
         {
         }
 
-        public void GerirUtilizadores()
+        public void GerirUtilizadores(IEnumerable<Utilizador> utilizadores)
         {
-            // TODO: implementar
-            throw new NotImplementedException();
+            foreach (Utilizador u in utilizadores) u.ConsultarPerfil();
         }
 
-        public void GerirEspacos()
+        public void GerirEspacos(IEnumerable<EspacoDesportivo> espacos)
         {
-            // TODO: implementar
-            throw new NotImplementedException();
+            foreach (EspacoDesportivo e in espacos)
+            {
+                Console.WriteLine($"#{e.Id} | {e.Nome} | {e.Tipo} | {e.Localizacao} | Lotação: {e.CapacidadeMaxima}");
+                foreach (Equipamento eq in e.Equipamentos) Console.WriteLine($"    {eq}");
+            }
         }
 
-        public void ConfirmarReserva(Reserva reserva)
-        {
-            // TODO: implementar
-            throw new NotImplementedException();
-        }
+        public void ConfirmarReserva(Reserva reserva) => reserva.Confirmar();
 
-        public void GerarRelatorios()
+        public void GerarRelatorios(Sistema sistema)
         {
-            // TODO: implementar
-            throw new NotImplementedException();
+            Console.WriteLine($"Utilizadores: {sistema.Utilizadores.Count}");
+            Console.WriteLine($"Espaços: {sistema.Espacos.Count}");
+            Console.WriteLine($"Reservas: {sistema.Reservas.Count}");
         }
     }
 }

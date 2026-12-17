@@ -53,19 +53,28 @@ namespace GestaoEspacosDesportivos
             if (!reservas.Contains(reserva)) reservas.Add(reserva);
         }
 
+        public void Alterar(string novoNome, string novoTipo, string local, int capacidade)
+        {
+            if (novoNome != "") nome = novoNome;
+            if (novoTipo != "") tipo = novoTipo;
+            if (local != "") localizacao = local;
+            if (capacidade > 0) capacidadeMaxima = capacidade;
+        }
+
         public void AtualizarDisponibilidade(bool disponivel)
         {
             this.disponivel = disponivel;
         }
 
         // +verificarDisponibilidade(data: Date, inicio: Time, fim: Time): bool
-        public bool VerificarDisponibilidade(DateTime data, TimeSpan inicio, TimeSpan fim)
+        public bool VerificarDisponibilidade(DateTime data, TimeSpan inicio, TimeSpan fim, Reserva? ignorar = null)
         {
             if (!disponivel) return false;
             if (!Reserva.HorarioValido(inicio, fim)) return false;
 
             foreach (Reserva r in reservas)
             {
+                if (r == ignorar) continue;
                 // Reservas canceladas ou expiradas não ocupam o espaço
                 if (r.Estado == EstadoReserva.Cancelada || r.Estado == EstadoReserva.Expirada)
                     continue;

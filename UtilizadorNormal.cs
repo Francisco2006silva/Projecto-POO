@@ -25,6 +25,10 @@ namespace GestaoEspacosDesportivos
             return nova;
         }
 
+        internal void AssociarReserva(Reserva reserva) => reservas.Add(reserva);
+
+        internal void RemoverReservasDoEspaco(EspacoDesportivo espaco) => reservas.RemoveAll(r => r.Espaco == espaco);
+
         public List<Reserva> ConsultarReservas()
         {
             return new List<Reserva>(reservas);

@@ -44,6 +44,20 @@ namespace GestaoEspacosDesportivos
             Estado = EstadoReserva.Pendente;
         }
 
+        // Usado pela Persistencia para repor uma reserva gravada
+        internal void Restaurar(int id, EstadoReserva estado)
+        {
+            Id = id;
+            Estado = estado;
+            proximoId = Math.Max(proximoId, id + 1);
+        }
+
+        internal void Reagendar(DateTime data, TimeSpan inicio, TimeSpan fim)
+        {
+            Data = data.Date; HoraInicio = inicio; HoraFim = fim;
+            Estado = EstadoReserva.Pendente; // tem de ser confirmada de novo
+        }
+
         public void Confirmar()
         {
             if (Estado == EstadoReserva.Pendente)

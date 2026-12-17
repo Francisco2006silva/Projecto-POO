@@ -36,6 +36,11 @@ namespace GestaoEspacosDesportivos
             estado = quantidadeDisponivel > 0 ? "Disponível" : "Indisponível";
         }
 
+        public void AtualizarEstado(string novo)
+        {
+            if (!string.IsNullOrWhiteSpace(novo)) estado = novo;
+        }
+
         public override string ToString()
         {
             return $"#{Id} | {Nome} | Qtd: {QuantidadeDisponivel} | {Estado}";
