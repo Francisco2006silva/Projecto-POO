@@ -6,7 +6,6 @@ using System.Text.Json;
 
 namespace GestaoEspacosDesportivos
 {
-  
 
     public record UtilizadorDados(int Id, string Nome, string Email, string Password, bool Admin);
     public record EquipamentoDados(int Id, string Nome, int Quantidade, string Estado);

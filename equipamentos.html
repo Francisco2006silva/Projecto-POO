@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerir Equipamentos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+    <form class="ui-equipamentos">
+        <h2>Gerir Equipamentos</h2>
+
+        <label>ID do Equipamento :</label>
+        <input type="number" id="idEquipamento" min="1">
+
+        <label>ID do Espaço :</label><input type="number" id="idEspaco">
+<label>Nome do Equipamento:</label>
+        <input type="text" id="nomeEquipamento">
+
+        <label>Quantidade Disponível:</label>
+        <input type="number" id="quantidadeDisponivel" min="0">
+
+        <label>Estado:</label>
+        <input type="text" id="estado" placeholder="Ex: Disponível / Em manutenção">
+
+        <div class="buttons">
+            <button type="button" id="registarEquipamento">Registar Equipamento</button>
+            <button type="button" id="atualizarEquipamento">Atualizar Quantidade</button>
+            <button type="reset" id="limpar">Limpar</button>
+        </div>
+
+        <p id="mensagem" hidden>Equipamento guardado com sucesso!</p>
+        <p><a href="index.html">Voltar ao Menu</a></p>
+    </form>
+<div id="lista"></div><p id="aviso"></p><script src="app.js"></script></body>
+</html>
