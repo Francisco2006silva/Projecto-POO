@@ -5,7 +5,6 @@ using System.IO;
 
 namespace GestaoEspacosDesportivos
 {
-    // Guarda os dados em memória e grava-os depois de cada alteração
     public class Sistema
     {
         private readonly Persistencia persistencia = new Persistencia();
@@ -70,7 +69,7 @@ namespace GestaoEspacosDesportivos
             Guardar();
         }
 
-        // Pendentes cuja hora passou expiram; confirmadas que terminaram são concluídas
+        
         public void AtualizarEstados()
         {
             foreach (var r in reservas)

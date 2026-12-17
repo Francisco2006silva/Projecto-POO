@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Ver Espaços Desportivos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+    <form class="ui-ver-espacos">
+        <h2>Consultar Espaços e Disponibilidade</h2>
+
+        <label>Data:</label>
+        <input type="date" id="data">
+
+        <label>Hora de Início:</label>
+        <input type="time" id="horaInicio">
+
+        <label>Hora de Fim:</label>
+        <input type="time" id="horaFim">
+
+        <div class="buttons">
+            <button type="button" id="verificar">Verificar Disponibilidade</button>
+            <button type="reset" id="limpar">Limpar</button>
+        </div>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Tipo</th>
+                    <th>Localização</th>
+                    <th>Capacidade Máxima</th>
+                    <th>Disponível</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Pavilhão Gimnodesportivo</td>
+                    <td>Polidesportivo</td>
+                    <td>Bloco A</td>
+                    <td>40</td>
+                    <td>Sim</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p id="mensagem" hidden>Consulta efetuada com sucesso!</p>
+        <p><a href="index.html">Voltar ao Menu</a></p>
+    </form>
+<div id="lista"></div><p id="aviso"></p><script src="app.js"></script></body>
+</html>

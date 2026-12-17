@@ -3,8 +3,7 @@ using System.Security.Cryptography;
 
 namespace GestaoEspacosDesportivos
 {
-    // Classe abstrata: não se criam Utilizadores diretamente,
-    // apenas Administradores ou UtilizadoresNormais.
+
     public abstract class Utilizador
     {
         private string password;
@@ -14,7 +13,7 @@ namespace GestaoEspacosDesportivos
         public string Email { get; private set; }
         public string Perfil { get; private set; }
 
-        // Só para a Persistencia poder gravar a password
+     
         internal string Password => password;
 
         protected Utilizador(int id, string nome, string email, string password, string perfil)

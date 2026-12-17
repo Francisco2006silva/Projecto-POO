@@ -13,7 +13,7 @@ namespace GestaoEspacosDesportivos
         public TimeSpan HoraFim { get; private set; }
         public EstadoReserva Estado { get; private set; }
 
-        // Associações do diagrama: "efetua" (UtilizadorNormal) e "recebe" (EspacoDesportivo)
+      
         public UtilizadorNormal Utilizador { get; private set; }
         public EspacoDesportivo Espaco { get; private set; }
 
@@ -44,7 +44,7 @@ namespace GestaoEspacosDesportivos
             Estado = EstadoReserva.Pendente;
         }
 
-        // Usado pela Persistencia para repor uma reserva gravada
+       
         internal void Restaurar(int id, EstadoReserva estado)
         {
             Id = id;

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerir Espaços Desportivos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+    <form class="ui-espaco">
+        <h2>Gerir Espaços Desportivos</h2>
+
+        <label>ID do Espaço:</label>
+        <input type="number" id="idEspaco" min="1">
+
+        <label>Nome do Espaço:</label>
+        <input type="text" id="nomeEspaco">
+
+        <label>Tipo:</label>
+        <input type="text" id="tipo">
+
+        <label>Localização:</label>
+        <input type="text" id="localizacao">
+
+        <label>Capacidade Máxima:</label>
+        <input type="number" id="capacidadeMaxima" min="1">
+
+        <label>Estado:</label><select id="disponivel"><option value="true">Disponível</option><option value="false">Indisponível</option></select>
+<div class="buttons">
+            <button type="button" id="adicionarEspaco">Adicionar Espaço</button>
+            <button type="button" id="alterarEspaco">Alterar Espaço</button>
+            <button type="button" id="removerEspaco">Remover Espaço</button>
+            <button type="reset" id="limpar">Limpar</button>
+        </div>
+
+        <p id="mensagemEspaco" hidden>Alterações guardadas com sucesso!</p>
+        <p><a href="index.html">Voltar ao Menu</a></p>
+    </form>
+<div id="lista"></div><p id="aviso"></p><script src="app.js"></script></body>
+</html>
