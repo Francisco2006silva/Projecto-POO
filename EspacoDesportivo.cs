@@ -5,7 +5,7 @@ namespace GestaoEspacosDesportivos
 {
     public class EspacoDesportivo
     {
-        // Atributos do diagrama (todos privados: "-")
+    
         private int id;
         private string nome;
         private string tipo;
@@ -13,13 +13,13 @@ namespace GestaoEspacosDesportivos
         private int capacidadeMaxima;
         private bool disponivel;
 
-        // Agregação "possui": 1 EspacoDesportivo -> 0..* Equipamento
+       
         private readonly List<Equipamento> equipamentos = new List<Equipamento>();
 
-        // Associação "recebe": 1 EspacoDesportivo -> 0..* Reserva
+        
         private readonly List<Reserva> reservas = new List<Reserva>();
 
-        // Acesso de leitura aos atributos (as listas não podem ser alteradas de fora)
+       
         public int Id => id;
         public string Nome => nome;
         public string Tipo => tipo;
@@ -39,8 +39,7 @@ namespace GestaoEspacosDesportivos
             this.disponivel = true;
         }
 
-        // Métodos de apoio às associações (não estão no diagrama, mas são necessários
-        // porque as listas são privadas)
+       
         public void AdicionarEquipamento(Equipamento equipamento)
         {
             if (equipamento == null) throw new ArgumentNullException(nameof(equipamento));
@@ -66,7 +65,7 @@ namespace GestaoEspacosDesportivos
             this.disponivel = disponivel;
         }
 
-        // +verificarDisponibilidade(data: Date, inicio: Time, fim: Time): bool
+       
         public bool VerificarDisponibilidade(DateTime data, TimeSpan inicio, TimeSpan fim, Reserva? ignorar = null)
         {
             if (!disponivel) return false;
