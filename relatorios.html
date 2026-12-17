@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerar Relatórios e Estatísticas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+    <form class="ui-relatorios">
+        <h2>Gerar Relatórios e Estatísticas</h2>
+
+        <label>Data Início:</label>
+        <input type="date" id="dataInicio">
+
+        <label>Data Fim:</label>
+        <input type="date" id="dataFim">
+
+        <label>Espaço Desportivo:</label>
+        <input type="text" id="espacoFiltro">
+
+        <div class="buttons">
+            <button type="button" id="gerarRelatorio">Gerar Relatório de Utilização</button>
+            <button type="button" id="consultarEstatisticas">Consultar Estatísticas</button>
+            <button type="reset" id="limpar">Limpar</button>
+        </div>
+
+        <div class="resultados">
+            <p>Total de Reservas: <span id="totalReservas">0</span></p>
+            <p>Taxa de Ocupação: <span id="taxaOcupacao">0%</span></p>
+        </div>
+
+        <p id="mensagem" hidden>Relatório gerado com sucesso!</p>
+        <p><a href="index.html">Voltar ao Menu</a></p>
+    </form>
+<div id="lista"></div><p id="aviso"></p><script src="app.js"></script></body>
+</html>

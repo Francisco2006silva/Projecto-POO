@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerir Reservas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+    <form class="ui-reserva">
+        <h2>Gerir Reservas</h2>
+
+        <label>ID da Reserva (para alterar/confirmar/cancelar):</label>
+        <input type="number" id="idReserva" min="1">
+
+        <label>Espaço Desportivo:</label>
+        <input type="text" id="espaco">
+
+        <label>Data da Reserva:</label>
+        <input type="date" id="data">
+
+        <label>Hora de Início:</label>
+        <input type="time" id="horaInicio">
+
+        <label>Hora de Fim:</label>
+        <input type="time" id="horaFim">
+
+        <div class="buttons">
+            <button type="button" id="criarReserva">Criar Reserva</button>
+            <button type="button" id="alterarReserva">Alterar Reserva</button>
+            <button type="button" id="confirmarReserva">Confirmar Reserva</button>
+            <button type="button" id="cancelarReserva">Cancelar Reserva</button>
+            <button type="reset" id="limpar">Limpar</button>
+        </div>
+
+        <p id="mensagem" hidden>Operação realizada com sucesso!</p>
+        <p><a href="index.html">Voltar ao Menu</a></p>
+    </form>
+<div id="lista"></div><p id="aviso"></p><script src="app.js"></script></body>
+</html>
